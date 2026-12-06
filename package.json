@@ -16,5 +16,8 @@
     "cypress": "^15.18.1",
     "cypress-mochawesome-reporter": "^4.0.2",
     "mochawesome": "^7.1.4"
+  },
+  "dependencies": {
+    "openai": "^7.5.0"
   }
 }

@@ -1,24 +1,13 @@
 describe("Api chaining for bookingd",()=>{
 before("Auth generate",()=>{
-    cy.fixture('authData').then(auth=>{
-    cy.request({method:"POST",
-                url:`${Cypress.env('apiBaseUrl')}/auth`,
-                body: auth
-    }).then((response)=>{
-        expect(response.status).to.eq(200);
-        expect(response.body.token).to.exist;
-        const token=response.body.token;
-        Cypress.env('authToken1',token)
-        cy.log(token);
-        
-    }) 
-    })
-})
+    
+    cy.getAuthToken();
+});
     it("API chaining for CRUD operation",()=>{
         cy.request({method:"POST",
             url:`${Cypress.env('apiBaseUrl')}/booking`,
             headers:{
-                    Cookie:`token=${Cypress.env('authToken1')}`
+                    Cookie:`token=${Cypress.env('authToken')}`
             },
             body:{
                 firstname:"DAY2_Anagha",
@@ -48,7 +37,7 @@ before("Auth generate",()=>{
                     url:`${Cypress.env('apiBaseUrl')}/booking/${bookingid}`,
                    //failOnStatusCode: false,
                     headers:{
-                        Cookie:`token=${Cypress.env('authToken1')}`
+                        Cookie:`token=${Cypress.env('authToken')}`
                        
 
                     },
@@ -88,7 +77,7 @@ before("Auth generate",()=>{
                     url:`${Cypress.env('apiBaseUrl')}/booking/${bookingid}`,
                     
                     headers:{
-                        Cookie:`token=${Cypress.env('authToken1')}`
+                        Cookie:`token=${Cypress.env('authToken')}`
                     }
                 }).then((response)=>{
 

@@ -29,3 +29,16 @@ import loginPage from "../pages/loginPage"
 Cypress.Commands.add("login",(username,password)=>{
     loginPage.login(username,password)
 })
+Cypress.Commands.add("getAuthToken",()=>{
+    return cy.fixture("authData").then((authData)=>{
+       return  cy.request({method:"POST",
+                    url:`${Cypress.env('apiBaseUrl')}/auth`,
+                    body:authData
+        }).then((response)=>{
+            expect(response.status).to.eq(200);
+
+            Cypress.env('authToken', response.body.token);
+            cy.log(response.body.token);
+        })
+    })
+})
